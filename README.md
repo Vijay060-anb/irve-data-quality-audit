@@ -26,7 +26,19 @@ Scripts run in this order:
 | `scorecard_fair.py` | Fair consistency score: real count errors in full, ID conventions at 25% |
 | `export_fix_lists.py` | Exports 3 lists of anomalies with IDs only |
 
-Requirements: Python 3, pandas, geopandas.
+### Other scripts
+| Script | What it does |
+| --- | --- |
+| `explore.py`, `inspect_official.py`, `check_ids.py` | First look at the files: rows, columns, duplicate IDs |
+| `audit_official.py` | First quality checks on the official file |
+| `report_summary.py` | Consolidation report: refused files and why |
+| `check_missing.py`, `check_owner.py` | Are refused networks present through another publisher or owner? |
+| `compare_dep.py`, `who_is_wrong.py` | Commune code vs GPS, and the address as a third witness |
+| `standard_names.py` | Table of operator spellings for manual review |
+| `dq_by_dep.py` | Missing values per département |
+| `pdf_to_csv.py` | Turns the INSEE population PDF into a CSV |
+
+Requirements: Python 3, pandas, geopandas, pypdf.
 
 ## Limits
 - The scorecard measures how complete and coherent the data is, not whether each charger physically exists. Only 3 stations were checked in the field.
